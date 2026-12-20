@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://vasiliypavlov.codeberg.page/" />
+  <title>Vasiliy Pavlov — Engineering & Research</title>
+  <meta name="description" content="Applied tools for image/video processing, Inkscape/KiCad automation, standalone utilities, and research notes.">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-card: #161920;
+      --border: #262b36;
+      --text: #e2e6ee;
+      --text-muted: #949ba8;
+      --accent: #6ea8fe;
+      --accent-hover: #9ec5fe;
+      --tag-done: #1e3a2f;
+      --tag-done-text: #75d4a6;
+      --tag-core: #1e2d4a;
+      --tag-core-text: #8ab4f8;
+      --tag-res: #33291a;
+      --tag-res-text: #e5b567;
+      --note-bg: #14171d;
+    }
+
+    [data-theme="light"] {
+      --bg: #f7f8fa;
+      --bg-card: #ffffff;
+      --border: #dfe3eb;
+      --text: #1c2026;
+      --text-muted: #5a6270;
+      --accent: #1d64d8;
+      --accent-hover: #13469b;
+      --tag-done: #e3f5ec;
+      --tag-done-text: #146c43;
+      --tag-core: #e4eeff;
+      --tag-core-text: #185abc;
+      --tag-res: #fcf1df;
+      --tag-res-text: #8a5300;
+      --note-bg: #eef1f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+
+    .nav-anchors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+    }
+
+    .nav-anchors a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-anchors a:hover {
+      color: var(--accent);
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    button.ctrl-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    button.ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Hero */
+    header.hero {
+      margin-bottom: 44px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .manifesto {
+      background: var(--bg-card);
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+    }
+
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .link-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .link-pill.copied {
+      border-color: var(--tag-done-text);
+      color: var(--tag-done-text);
+    }
+
+    .mirror-badge {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--note-bg);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 46px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+
+    .disclaimer {
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      transition: border-color 0.15s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .project-title:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-done {
+      background: var(--tag-done);
+      color: var(--tag-done-text);
+    }
+
+    .badge-core {
+      background: var(--tag-core);
+      color: var(--tag-core-text);
+    }
+
+    .badge-res {
+      background: var(--tag-res);
+      color: var(--tag-res-text);
+    }
+
+    .project-desc {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    footer {
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Language switching logic */
+    html[data-lang="en"] [lang="ru"] {
+      display: none;
+    }
+
+    html[data-lang="ru"] [lang="en"] {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 24px 16px 60px;
+      }
+      h1 {
+        font-size: 1.65rem;
+      }
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <nav class="nav-anchors">
+        <a href="#media"><span lang="en">Image & Video</span><span lang="ru">Изображения и видео</span></a>
+        <a href="#inkscape"><span lang="en">Inkscape & PCB</span><span lang="ru">Inkscape и платы</span></a>
+        <a href="#personal"><span lang="en">Personal</span><span lang="ru">Личное</span></a>
+        <a href="#research"><span lang="en">Research</span><span lang="ru">Исследования</span></a>
+        <a href="#utils"><span lang="en">Utilities</span><span lang="ru">Утилиты</span></a>
+      </nav>
+      <div class="controls">
+        <button class="ctrl-btn" id="langToggle" type="button">RU / EN</button>
+        <button class="ctrl-btn" id="themeToggle" type="button">Theme</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <h1><span lang="en">Vasiliy Pavlov</span><span lang="ru">Василий Павлов</span></h1>
+      <p class="subtitle">
+        <span lang="en">Software Engineer, Applied Toolmaker & Independent Researcher</span>
+        <span lang="ru">Инженер, разработчик прикладных утилит и независимый исследователь</span>
+      </p>
+      <div class="manifesto">
+        <span lang="en">I build tools for specific practical tasks, bring them to a stable working state, and fix the result. I do not maintain projects for artificial activity — once a tool reliably solves its problem, the task is closed and serves as a foundation for the next step.</span>
+        <span lang="ru">Я создаю инструменты под конкретные инженерные и творческие задачи, довожу их до стабильного рабочего состояния и фиксирую результат. Я не развиваю проекты искусственно: когда инструмент начинает надежно выполнять свою функцию, задача считается закрытой, а наработки используются как фундамент для следующих решений.</span>
+      </div>
+      <div class="links-row">
+        <a class="link-pill" href="https://github.com/vasiliypavlov" target="_blank" rel="noopener">GitHub</a>
+		<a class="link-pill" href="https://codeberg.org/vasiliypavlov" target="_blank" rel="noopener">Codeberg <span class="mirror-badge">mirror</span></a>
+        <button class="link-pill" id="copyEmailBtn" type="button">
+          <span class="btn-label-en" lang="en">Copy my Email</span>
+          <span class="btn-label-ru" lang="ru">Скопировать Email</span>
+        </button>
+      </div>
+    </header>
+
+    <section id="media">
+      <h2><span lang="en">1. Image & Video Processing</span><span lang="ru">1. Обработка изображений и видео</span></h2>
+      <div class="project-list">
+        <article class="project-card">
+          <div class="project-header">
+            <a class="project-title" href="https://github.com/vasiliypavlov/shadow-lift-prepress" target="_blank" rel="noopener">shadow-lift-prepress</a>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">Batch prepress utility for low-key dark illustrations aimed at designers and layout artists. When transferring deep shadows from screen to paper, ink often crushes into solid black, destroying halftones and details. The tool algorithmically reshapes the tonal range to meet printing requirements, gently lifting texture from shadows without losing the dramatic depth of the image.</span>
+            <span lang="ru">Инструмент пакетной допечатной подготовки темных иллюстраций в стиле low-key для дизайнеров и верстальщиков. При переносе глубоких теней с экрана на бумагу краска часто сливается в глухую черноту, уничтожая полутона и детали. Утилита алгоритмически перестраивает тоновый диапазон под требования печати, мягко вытягивая фактуру из теней без потери драматичной глубины кадра.</span>
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <a class="project-title" href="https://github.com/vasiliypavlov/video_join" target="_blank" rel="noopener">video_join</a>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">Command-line assembler for creators working with generative video on consumer GPUs. Short AI-generated clips often suffer from abrupt cuts and low frame rates, while heavy video editors demand excessive hardware resources. The utility stitches clips into a seamless sequence, interpolates intermediate frames, and masks transition artifacts by sequentially offloading models from VRAM to fit within modest GPU memory limits.</span>
+            <span lang="ru">Консольный сборщик для тех, кто работает с генеративным видео на домашних видеокартах. Короткие фрагменты из нейросетей грешат рваными склейками и нехваткой плавности, а тяжелые видеоредакторы требуют слишком много ресурсов. Утилита сшивает клипы в единый ролик, достраивает промежуточные кадры и маскирует артефакты на стыках, поэтапно выгружая модели из видеопамяти (offload), чтобы уложиться в скромный объем VRAM.</span>
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <a class="project-title" href="https://github.com/vasiliypavlov/extract-color" target="_blank" rel="noopener">extract-color</a>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">Utility for artists and prompt authors who need to transfer the color mood of reference images into generative models. The tool works with both single files and entire folders of images, analyzing them and translating dominant palettes into human-readable color names and harmonies understood by T5, Flux, and Stable Diffusion text encoders.</span>
+            <span lang="ru">Утилита для художников и авторов промптов, которым нужно передать цветовую атмосферу референсов в генеративную нейросеть. Инструмент работает как с отдельными файлами, так и с целыми папками изображений, анализируя их и переводя ключевые палитры в понятные для текстовых энкодеров (T5, Flux, Stable Diffusion) цветовые имена и гармонии.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="inkscape">
+      <h2><span lang="en">2. Inkscape Plugins & Electronics</span><span lang="ru">2. Плагины для Inkscape и электроника</span></h2>
+      <div class="project-list">
+        <article class="project-card">
+          <div class="project-header">
+            <a class="project-title" href="https://github.com/vasiliypavlov/svg2kicad" target="_blank" rel="noopener">svg2kicad</a>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">Vector graphics to PCB converter for makers, artists, and engineers. Designing custom-shaped art PCBs in traditional CAD software turns into tedious manual placement of holes and outlines. The script reads a defined specification of Inkscape layers and colors — copper layers (F.Cu, B.Cu), SMD and through-hole (THT) pads, vias, drill holes, board outline (Edge.Cuts), keepout zones, and silkscreen — assembling a ready-to-route KiCad board file.</span>
+            <span lang="ru">Конвертер векторной графики в формат печатных плат для мейкеров, художников и инженеров. Создание фигурных арт-плат в классических САПР превращается в трудоемкую ручную расстановку элементов. Скрипт читает заданную спецификацию слоев и цветов Inkscape — медные слои (F.Cu, B.Cu), контактные площадки (SMD и сквозные THT), переходные отверстия (via), сверловку, контур платы (Edge.Cuts), зоны запрета (keepout) и шелкографию — и собирает из них готовый к автотрассировке и производству файл для KiCad.</span>
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <a class="project-title" href="https://github.com/vasiliypavlov/inkscape-link45" target="_blank" rel="noopener">inkscape-link45</a>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">Extension for engineers and designers drawing schematics or PCB layouts in a vector editor. Manually routing clean traces that transition between orthogonal (90°) segments and diagonal (45°) bends is slow and error-prone. The plugin automatically routes clean orthogonal-diagonal connections between selected nodes.</span>
+            <span lang="ru">Расширение для инженеров и дизайнеров, рисующих электрические схемы или трассировку плат в векторном редакторе. Выводить аккуратные ломаные линии с переходом между прямыми участками (90°) и диагональными изломами (45°) вручную долго и неудобно. Плагин автоматически прокладывает такие ортогонально-диагональные связи между выбранными узлами.</span>
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <a class="project-title" href="https://github.com/vasiliypavlov/inkscape-perspective-grid-lines" target="_blank" rel="noopener">inkscape-perspective-grid-lines</a>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">Extension for illustrators and concept artists that constructs converging perspective rays (three-point perspective) and surface grids from color-coded markers on the canvas. Building perspective guides manually or recovering vanishing points from a reference image takes considerable effort. The tool generates bounded ray fans from placed vanishing points or reverse-engineers all three vanishing points and a 3D box directly from four corners of a flat plane and three receding edges.</span>
+            <span lang="ru">Расширение для иллюстраторов и концепт-художников, которое строит линии схождения (веера лучей трёхточечной перспективы) и сетки граней по цветным маркерам на холсте. Ручное построение лучей или поиск точек схода по готовому референсу отнимает много времени. Скрипт генерирует ограниченные веера лучей от заданных точек схода либо методом обратного инжиниринга вычисляет все три точки схода, горизонт и 3D-коробку по четырём углам плоской грани и трём уходящим вглубь рёбрам.</span>
+          </p>
+        </article>
+
+
+        <article class="project-card">
+          <div class="project-header">
+            <a class="project-title" href="https://github.com/vasiliypavlov/inkscape-transfer-size" target="_blank" rel="noopener">inkscape-transfer-size</a>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">A utility for UI designers and vector layout artists. When working with large sets of icons or repeating components, manually matching their width and height through the properties panel takes considerable time. The extension copies exact width and height values from a master object to all other selected elements.</span>
+            <span lang="ru">Утилита для дизайнеров интерфейсов и верстальщиков векторных макетов. При работе с большими наборами иконок или однотипных деталей ручная подгонка их ширины и высоты через панель свойств отнимает много времени. Расширение копирует точные размеры (ширину и высоту) с эталонного объекта на все остальные выделенные элементы.</span>
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <a class="project-title" href="https://github.com/vasiliypavlov/inkscape-draw-at-object-centers" target="_blank" rel="noopener">inkscape-draw-at-object-centers</a>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">A helper for building technical infographics, graphs, and flowcharts. Snapping cursors accurately to the geometric centers of scattered shapes to connect them with lines is tedious. The plugin locates object centers, places node shapes on them, and links them into a unified diagram.</span>
+            <span lang="ru">Инструмент для построения технической инфографики, графов и блок-схем. Попадать курсором точно в геометрические центры разбросанных по холсту фигур, чтобы связать их линиями. Плагин сам находит центры объектов, расставляет в них узловые фигуры и соединяет их в общую схему.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="personal">
+      <h2><span lang="en">3. Personal Tools</span><span lang="ru">3. Личные инструменты</span></h2>
+      <div class="project-list">
+        <article class="project-card">
+          <div class="project-header">
+            <div>
+              <a class="project-title" href="https://github.com/vasiliypavlov/lunar-rhythm-ext" target="_blank" rel="noopener">lunar-rhythm-ext</a>
+              <span style="color: var(--text-muted);"> &rarr; </span>
+              <a class="project-title" href="https://github.com/vasiliypavlov/lunar-rhythm-mobile" target="_blank" rel="noopener">lunar-rhythm-mobile</a>
+            </div>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">An offline lunar-solar compass, personal rhythm navigator, and astronomical alarm clock running locally without servers or network requests. The tool calculates Moon and Sun ephemerides, maps 4-phase personal cycles from a birth date, and includes three astronomical alarm modes (by lunar day 1–30, by 10 daily solar phases like blue and golden hours, and by ecliptic longitude 0°–360°) alongside standard calendar reminders with .ics/.json backup. Started as a browser extension with a live toolbar icon and voice briefings, and later ported into a standalone mobile app.</span>
+            <span lang="ru">Автономный лунно-солнечный компас, навигатор личных ритмов и астрономический будильник, работающий полностью локально без серверов и выхода в сеть. Инструмент рассчитывает эфемериды Луны и Солнца, строит 4-фазный личный цикл по дате рождения и включает три астрономических режима будильников (по лунным суткам 1–30, по 10 суточным фазам Солнца вроде синего и золотого часа, а также по эклиптической долготе 0°–360°) плюс обычные напоминания по дате с бэкапом в .ics и .json. Проект начался как расширение для браузера с живой иконкой фазы и голосовыми сводками, а затем был перенесён в формат мобильного приложения.</span>
+          </p>
+        </article>
+
+
+      </div>
+    </section>
+
+    <section id="research">
+      <h2><span lang="en">4. Research & Explorations</span><span lang="ru">4. Исследования</span></h2>
+      <div class="disclaimer">
+        <span lang="en">Note: The works and simulations listed below are not finished commercial products, completed theories, or rigid claims. These projects were created by the author to test hypotheses, build models, and explore questions of interest.</span>
+        <span lang="ru">Примечание: Представленные ниже работы и симуляции не являются готовыми продуктами, законченными теориями или жесткими утверждениями. Эти проекты создавались автором для проверки гипотез, моделирования и глубокого изучения интересующих вопросов.</span>
+      </div>
+      <div class="project-list">
+		<article class="project-card">
+          <div class="project-header">
+            <a class="project-title" href="https://github.com/vasiliypavlov/latent-halt" target="_blank" rel="noopener">latent-halt</a>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">An exploration in language model interpretability and inference efficiency. Standard models spend uniform compute on every token while operating as an opaque black box. The method tracks phase transitions inside the latent representation space to intercept and halt redundant computation early.</span>
+            <span lang="ru">Исследование для специалистов по интерпретируемости и безопасности языковых моделей. Обычная нейросеть тратит одинаковые ресурсы на каждый токен, работая как закрытый «черный ящик». Метод позволяет отслеживать фазовые переходы во внутреннем пространстве представлений и останавливать лишние вычисления до завершения генерации.</span>
+          </p>
+        </article>
+		
+        <article class="project-card">
+          <div class="project-header">
+            <a class="project-title" href="https://github.com/vasiliypavlov/predelayed-stabilization" target="_blank" rel="noopener">predelayed-stabilization</a>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">A theoretical note and simulation exploring the foundations of quantum mechanics. Standard measurement interpretations leave open how a particle's state stabilizes over time. The project outlines and models a hypothesis of delayed stabilization in quantum measurement outcomes.</span>
+            <span lang="ru">Теоретическая работа и симуляция для тех, кто изучает основания квантовой механики. Стандартная трактовка измерений оставляет открытым вопрос о том, как именно во времени фиксируется состояние частицы. Проект описывает и моделирует гипотезу отложенной стабилизации результата квантового эксперимента.</span>
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <a class="project-title" href="https://github.com/vasiliypavlov/Quantum-Stable-Diffusion-architecture-prototype" target="_blank" rel="noopener">Quantum-Stable-Diffusion</a>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">An architectural concept for generative model developers. Current neural networks face steep computational growth as scene complexity increases. This prototype describes a hybrid architecture combining quantum computing primitives with classical diffusion to explore alternative image synthesis paths.</span>
+            <span lang="ru">Архитектурный концепт для разработчиков генеративных моделей. Современные нейросети упираются в быстрый рост затрат на вычисления при усложнении сцен. Работа описывает гибридную схему, объединяющую принципы квантовых вычислений и классической диффузии для поиска более эффективного синтеза изображений.</span>
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <a class="project-title" href="https://github.com/vasiliypavlov/AKTMsimulator" target="_blank" rel="noopener">AKTMsimulator</a>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">A system architecture simulator for designing AI agent runtimes. Traditional operating kernels trigger cascading recalculations upon data updates, hitting the memory wall. The model demonstrates a content-addressable kernel design that recomputes only genuinely modified dependencies.</span>
+            <span lang="ru">Симулятор системной архитектуры для проектировщиков ИИ-агентов. Традиционные операционные системы при изменении данных запускают цепочку повторных пересчетов, упираясь в пропускную способность памяти. Модель показывает работу ядра с адресацией по содержимому, которое пересчитывает только изменившиеся связи.</span>
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <div>
+              <a class="project-title" href="https://github.com/vasiliypavlov/consciousness-not-an-agent" target="_blank" rel="noopener">consciousness-not-an-agent</a>
+            </div>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">Philosophical essays for engineers, system architects, and AI researchers. Modern models are capable of learning and self-reflection, yet remain deterministic "symmetrical" systems devoid of inner experience, while architectural growth inevitably raises the internal cost of complexity. These texts draw a clear boundary between computational complexity and living subjectivity, examining the point where a system begins working against itself.</span>
+            <span lang="ru">Философские эссе для инженеров, архитекторов систем и исследователей ИИ. Современные модели способны к обучению и саморефлексии, но остаются детерминированными «симметричными» системами, лишенными внутреннего опыта, а рост их архитектуры неизбежно увеличивает внутреннюю цену сложности. Тексты проводят четкую грань между вычислительной сложностью и живой субъектностью, разбирая момент, когда система начинает работать против себя.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="utils">
+      <h2><span lang="en">5. Auxiliary Utilities</span><span lang="ru">5. Вспомогательные утилиты</span></h2>
+      <div class="project-list">
+        <article class="project-card">
+          <div class="project-header">
+            <a class="project-title" href="https://github.com/vasiliypavlov/replai" target="_blank" rel="noopener">replai</a>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">A terminal REPL client for working with language models directly alongside local files. Constant copy-pasting from browser chats and losing context across sessions slow down engineering work. The utility connects the terminal straight to the project directory — it served as the core workbench used to rapidly finish and close applied tools, including shadow-lift-prepress.</span>
+            <span lang="ru">Консольный клиент для работы с языковой моделью в связке с локальными файлами. Постоянное копирование кода из браузера и потеря контекста между сессиями тормозят разработку. Утилита соединяет терминал напрямую с папкой проекта — именно с её помощью я быстро довел до финала и закрыл прикладные задачи, включая shadow-lift-prepress.</span>
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <a class="project-title" href="https://github.com/vasiliypavlov/build_docx" target="_blank" rel="noopener">build_docx</a>
+            
+          </div>
+          <p class="project-desc">
+            <span lang="en">A document builder for authors of technical reports, papers, and specifications. Formatting texts containing math formulas, diagrams, and code blocks in standard word processors often turns into manual style fixing. The utility compiles plain text notes into a clean .docx file with an automated table of contents, math markup, and consistent typography in a single command.</span>
+            <span lang="ru">Сборщик для авторов научных статей, отчетов и технической документации. Оформление текстов с формулами, схемами и блоками кода в обычных редакторах превращается в ручную правку стилей. Утилита одной командой собирает из текстовых заметок готовый документ с оглавлением, математической разметкой и единой типографикой.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>
+        <span lang="en">Vasiliy Pavlov — Static index (GitHub Pages / Codeberg Pages mirror)</span>
+        <span lang="ru">Василий Павлов —  Статическая страница (GitHub Pages / Codeberg Pages mirror)</span>
+      </span>
+      <span>Codeberg: vasiliypavlov</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const user = "vasiliypavlov";
+      const domain = "gmail.com";
+      const fullEmail = user + "@" + domain;
+
+      const copyBtn = document.getElementById("copyEmailBtn");
+      const labelEn = copyBtn.querySelector(".btn-label-en");
+      const labelRu = copyBtn.querySelector(".btn-label-ru");
+      let resetTimer = null;
+
+      copyBtn.addEventListener("click", function () {
+        const showCopied = function () {
+          copyBtn.classList.add("copied");
+          labelEn.textContent = "Email copied!";
+          labelRu.textContent = "Email скопирован!";
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            copyBtn.classList.remove("copied");
+            labelEn.textContent = "Copy my Email";
+            labelRu.textContent = "Скопировать Email";
+          }, 2000);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullEmail).then(showCopied);
+        } else {
+          const tmp = document.createElement("textarea");
+          tmp.value = fullEmail;
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand("copy");
+          document.body.removeChild(tmp);
+          showCopied();
+        }
+      });
+
+      const htmlEl = document.documentElement;
+      const langToggle = document.getElementById("langToggle");
+
+      langToggle.addEventListener("click", function () {
+        const current = htmlEl.getAttribute("data-lang");
+        const next = current === "en" ? "ru" : "en";
+        htmlEl.setAttribute("data-lang", next);
+        htmlEl.setAttribute("lang", next);
+      });
+
+      const themeToggle = document.getElementById("themeToggle");
+      themeToggle.addEventListener("click", function () {
+        const currentTheme = htmlEl.getAttribute("data-theme");
+        if (currentTheme === "light") {
+          htmlEl.removeAttribute("data-theme");
+        } else {
+          htmlEl.setAttribute("data-theme", "light");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
